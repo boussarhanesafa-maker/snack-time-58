@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snack Time — Menu Digital & Livraison Rabat (@snack_time_58)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Outfit', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#0c0a09',
+              card: '#171412',
+              border: '#29231f',
+              gold: '#f59e0b',
+              amber: '#fbbf24',
+              fire: '#ea580c',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom scrollbar hiding for category tabs */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Subtle glow effects */
+    .gold-glow {
+      box-shadow: 0 10px 30px -10px rgba(245, 158, 11, 0.35);
+    }
+    .fire-gradient {
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+    }
+  </style>
+</head>
+<body class="bg-brand-dark text-stone-100 font-sans antialiased selection:bg-brand-gold selection:text-black pb-28">
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-brand-dark/90 backdrop-blur-md border-b border-brand-border">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <!-- Brand Logo & Name -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full fire-gradient flex items-center justify-center text-black font-display font-black text-lg shadow-md group-hover:scale-105 transition-transform">
+          ST
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-display font-extrabold text-lg tracking-tight text-white">SNACK TIME</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">Rabat</span>
+          </div>
+          <div class="flex items-center gap-1.5 text-xs text-stone-400">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>12:00 – 01:30 • Livraison</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Right Actions: Cart Button -->
+      <button
+        onclick="toggleCart(true)"
+        aria-label="Ouvrir le panier"
+        class="relative flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brand-card hover:bg-stone-800 border border-brand-border text-sm font-semibold transition active:scale-95"
+      >
+        <svg class="w-5 h-5 text-brand-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg>
+        <span class="hidden sm:inline text-stone-200">Panier</span>
+        <span id="header-cart-count" class="min-w-[22px] h-[22px] px-1.5 rounded-full fire-gradient text-black font-display font-extrabold text-xs flex items-center justify-center">
+          0
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="relative overflow-hidden border-b border-brand-border">
+    <!-- Decorative radial glow -->
+    <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[300px] bg-amber-500/15 blur-3xl rounded-full pointer-events-none"></div>
+
+    <div class="max-w-4xl mx-auto px-4 pt-8 pb-10 relative">
+      <!-- Top Tag -->
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-card border border-amber-500/30 text-amber-400 text-xs font-semibold mb-4">
+        <span>🔥 Bon • Frais • Généreux</span>
+        <span class="text-stone-600">|</span>
+        <span>@snack_time_58</span>
+      </div>
+
+      <!-- Headline -->
+      <h1 class="font-display font-black text-4xl sm:text-5xl tracking-tight text-white leading-[1.08] mb-3">
+        It’s <span class="text-transparent bg-clip-text fire-gradient">Snack Time!</span><br />
+        Tacos, Burgers & Cheesy Fries.
+      </h1>
+
+      <p class="text-stone-300 text-sm sm:text-base max-w-xl leading-relaxed mb-6">
+        Envie d’un vrai tacos bien garni, d’un smash burger juteux ou de nos fameuses Cheesy Fries ? Composez votre commande en 30 secondes et recevez-la directement sur WhatsApp.
+      </p>
+
+      <!-- Info Pills -->
+      <div class="flex flex-wrap gap-2.5 mb-7 text-xs font-medium">
+        <div class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-brand-card border border-brand-border text-stone-200">
+          <span>📍</span>
+          <span>Rabat — Livraison à domicile 🛵</span>
+        </div>
+        <div class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-brand-card border border-brand-border text-stone-200">
+          <span>🕒</span>
+          <span>Ouvert tous les jours : <strong>12:00 – 01:30</strong></span>
+        </div>
+      </div>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-col sm:flex-row gap-3">
+        <a
+          href="#menu-section"
+          class="fire-gradient gold-glow text-black font-display font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-2xl text-center transition hover:opacity-95 active:scale-98 flex items-center justify-center gap-2"
+        >
+          <span>Explorer le Menu</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </a>
+
+        <a
+          href="https://wa.me/212682078771?text=Salam%20Snack%20Time%20!%20Je%20souhaite%20passer%20une%20commande."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-6 py-3.5 rounded-2xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 font-semibold text-sm sm:text-base text-center transition flex items-center justify-center gap-2"
+        >
+          <span>Commander Directement sur WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MENU SECTION ==================== -->
+  <main id="menu-section" class="max-w-4xl mx-auto px-4 pt-7">
+    <!-- Section Title & Demo Price Note -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+      <div>
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white">Notre Carte</h2>
+        <p class="text-xs sm:text-sm text-stone-400">Sélectionnez vos plats puis envoyez votre panier en 1 clic sur WhatsApp.</p>
+      </div>
+      <span class="inline-block text-[11px] text-amber-400/90 bg-amber-500/10 border border-amber-500/20 px-2.5 py-1 rounded-lg w-fit">
+        💡 Menu digital interactif — Rabat
+      </span>
+    </div>
+
+    <!-- Category Filter Tabs -->
+    <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-5 sticky top-[65px] z-30 bg-brand-dark/95 py-2">
+      <!-- Tabs injected via JS -->
+    </div>
+
+    <!-- Search Input -->
+    <div class="relative mb-6">
+      <input
+        id="menu-search"
+        type="text"
+        placeholder="Rechercher un tacos, burger, cheesy fries..."
+        oninput="handleSearch(this.value)"
+        class="w-full bg-brand-card border border-brand-border focus:border-brand-gold rounded-2xl pl-10 pr-4 py-3 text-sm text-white placeholder-stone-500 outline-none transition"
+      />
+      <svg class="w-4 h-4 text-stone-500 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+      </svg>
+    </div>
+
+    <!-- Menu Grid -->
+    <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <!-- Cards injected via JS -->
+    </div>
+
+    <!-- Empty Search State -->
+    <div id="empty-state" class="hidden text-center py-12 bg-brand-card rounded-2xl border border-brand-border">
+      <p class="text-stone-400 text-sm">Aucun plat ne correspond à votre recherche.</p>
+      <button onclick="resetFilters()" class="mt-3 text-xs font-semibold text-brand-gold underline">Afficher tout le menu</button>
+    </div>
+  </main>
+
+  <!-- ==================== CONTACT & INFOS SECTION ==================== -->
+  <section class="max-w-4xl mx-auto px-4 mt-12">
+    <div class="bg-brand-card border border-brand-border rounded-3xl p-6 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-brand-border">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-gold">Livraison & Contact</span>
+          <h3 class="font-display font-extrabold text-2xl text-white mt-1">Commandez à Rabat 🛵</h3>
+          <p class="text-sm text-stone-400 mt-1">Service rapide midi et tard le soir jusqu’à 01h30 du matin.</p>
+        </div>
+        <a
+          href="https://www.instagram.com/snack_time_58/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 border border-stone-700 text-sm font-semibold text-white transition w-fit"
+        >
+          <svg class="w-4 h-4 text-pink-400" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          <span>@snack_time_58</span>
+        </a>
+      </div>
+
+      <!-- Contact Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6">
+        <a
+          href="https://wa.me/212682078771"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 hover:border-emerald-400 transition"
+        >
+          <div class="text-xs text-emerald-400 font-semibold mb-1">WhatsApp Commandes</div>
+          <div class="font-display font-bold text-base text-white">+212 682-078771</div>
+          <div class="text-[11px] text-stone-400 mt-1">Appuyer pour écrire →</div>
+        </a>
+
+        <a
+          href="tel:+212642308876"
+          class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/25 hover:border-amber-400 transition"
+        >
+          <div class="text-xs text-amber-400 font-semibold mb-1">Téléphone Direct</div>
+          <div class="font-display font-bold text-base text-white">+212 642-308876</div>
+          <div class="text-[11px] text-stone-400 mt-1">Appuyer pour appeler →</div>
+        </a>
+
+        <div class="p-4 rounded-2xl bg-stone-900 border border-brand-border">
+          <div class="text-xs text-stone-400 font-semibold mb-1">Horaires & Ville</div>
+          <div class="font-display font-bold text-base text-white">12:00 – 01:30</div>
+          <div class="text-[11px] text-stone-400 mt-1">📍 Rabat • Livraison à domicile</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STICKY BOTTOM CART BAR ==================== -->
+  <div id="bottom-cart-bar" class="fixed bottom-4 left-4 right-4 z-40 max-w-2xl mx-auto hidden">
+    <button
+      onclick="toggleCart(true)"
+      class="w-full fire-gradient gold-glow text-black rounded-2xl px-5 py-3.5 flex items-center justify-between shadow-2xl transition active:scale-98"
+    >
+      <div class="flex items-center gap-3">
+        <span id="bar-item-count" class="w-7 h-7 rounded-xl bg-black/20 font-display font-black text-sm flex items-center justify-center">
+          0
+        </span>
+        <span class="font-display font-extrabold text-sm sm:text-base">Voir ma commande</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="bar-total-price" class="font-display font-black text-base sm:text-lg">0 DH</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </div>
+    </button>
+  </div>
+
+  <!-- ==================== CART DRAWER MODAL ==================== -->
+  <div id="cart-modal" class="fixed inset-0 z-50 hidden">
+    <!-- Backdrop -->
+    <div onclick="toggleCart(false)" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+
+    <!-- Drawer Panel -->
+    <div class="absolute bottom-0 sm:top-0 right-0 w-full sm:max-w-md max-h-[90vh] sm:max-h-full sm:h-full bg-brand-card border-t sm:border-t-0 sm:border-l border-brand-border rounded-t-3xl sm:rounded-none flex flex-col shadow-2xl">
+      <!-- Drawer Header -->
+      <div class="p-5 border-b border-brand-border flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-extrabold text-xl text-white">Votre Panier</h3>
+          <p class="text-xs text-stone-400">Envoi direct au WhatsApp de Snack Time</p>
+        </div>
+        <button onclick="toggleCart(false)" class="p-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Cart Items List -->
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3">
+        <!-- Injected dynamically -->
+      </div>
+
+      <!-- Delivery Details & Checkout -->
+      <div class="p-5 border-t border-brand-border bg-brand-dark/60 space-y-3">
+        <div>
+          <label for="customer-address" class="block text-xs font-semibold text-stone-300 mb-1">
+            Quartier / Adresse de livraison à Rabat (optionnel)
+          </label>
+          <input
+            id="customer-address"
+            type="text"
+            placeholder="Ex: Agdal, Hay Riad, Océan, Hassan..."
+            class="w-full bg-brand-card border border-brand-border focus:border-brand-gold rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-stone-500 outline-none"
+          />
+        </div>
+
+        <div>
+          <label for="customer-note" class="block text-xs font-semibold text-stone-300 mb-1">
+            Note / Sauce préférée (optionnel)
+          </label>
+          <input
+            id="customer-note"
+            type="text"
+            placeholder="Ex: Sauce algérienne, sans oignon..."
+            class="w-full bg-brand-card border border-brand-border focus:border-brand-gold rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-stone-500 outline-none"
+          />
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <span class="text-sm text-stone-400">Total estimé</span>
+          <span id="drawer-total-price" class="font-display font-black text-2xl text-brand-gold">0 DH</span>
+        </div>
+
+        <button
+          id="whatsapp-order-btn"
+          onclick="sendWhatsAppOrder()"
+          class="w-full py-3.5 px-5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-black font-display font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 transition active:scale-98 shadow-lg"
+        >
+          <span>Envoyer la commande sur WhatsApp</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-stone-900 border border-amber-500/40 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300">
+    Ajouté au panier !
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // Menu Data tailored to Snack Time (@snack_time_58)
+    const MENU_ITEMS = [
+      {
+        id: 'tacos-poulet',
+        name: 'Tacos Poulet Mariné',
+        category: 'Tacos',
+        price: 30,
+        badge: 'Best-Seller',
+        emoji: '🌯',
+        desc: 'Poulet mariné grillé, frites croustillantes, sauce fromagère maison et sauce au choix.'
+      },
+      {
+        id: 'tacos-viande',
+        name: 'Tacos Viande Hachée',
+        category: 'Tacos',
+        price: 35,
+        badge: '',
+        emoji: '🌯',
+        desc: 'Viande hachée assaisonnée, frites dorées et double sauce fromagère crémeuse.'
+      },
+      {
+        id: 'tacos-mixte',
+        name: 'Tacos Mixte Royal',
+        category: 'Tacos',
+        price: 40,
+        badge: 'Populaire',
+        emoji: '👑',
+        desc: 'Duo poulet mariné & viande hachée, fromage fondant, frites et sauce spéciale.'
+      },
+      {
+        id: 'challenge-3-tacos',
+        name: 'Box Challenge 3 Tacos',
+        category: 'Tacos',
+        price: 85,
+        badge: '🔥 Challenge',
+        emoji: '🏆',
+        desc: 'Le fameux défi Snack Time : 3 Tacos au choix (Poulet, Viande ou Mixte) + 2 Boissons.'
+      },
+      {
+        id: 'cheesy-fries-viande',
+        name: 'Cheesy Fries Viande Hachée',
+        category: 'Cheesy & Pasticcio',
+        price: 32,
+        badge: 'Signature',
+        emoji: '🧀',
+        desc: 'Frites croustillantes nappées de cheddar chaud fondant, viande hachée épicée et sauce maison.'
+      },
+      {
+        id: 'cheesy-fries-crispy',
+        name: 'Cheesy Fries Chicken Crispy',
+        category: 'Cheesy & Pasticcio',
+        price: 32,
+        badge: '🔥 Top',
+        emoji: '🍗',
+        desc: 'Frites dorées, morceaux de poulet croustillant, sauce cheddar onctueuse et sauce signature.'
+      },
+      {
+        id: 'pasticcio-mixte',
+        name: 'Pasticcio Gratiné Mixte',
+        category: 'Cheesy & Pasticcio',
+        price: 38,
+        badge: '',
+        emoji: '🥘',
+        desc: 'Gratin généreux de frites, poulet, viande hachée, béchamel crémeuse et mozzarella gratinée.'
+      },
+      {
+        id: 'smash-burger',
+        name: 'Double Smash Cheese Burger',
+        category: 'Burgers',
+        price: 38,
+        badge: 'Nouveau',
+        emoji: '🍔',
+        desc: 'Deux steaks smashés juteux, double cheddar fondant, oignons caramélisés et sauce burger.'
+      },
+      {
+        id: 'chicken-burger',
+        name: 'Crispy Chicken Burger',
+        category: 'Burgers',
+        price: 32,
+        badge: '',
+        emoji: '🍔',
+        desc: 'Filet de poulet pané ultra croustillant, cheddar, laitue fraîche et sauce crémeuse.'
+      },
+      {
+        id: 'classic-burger',
+        name: 'Classic Cheese Burger + Frites',
+        category: 'Burgers',
+        price: 30,
+        badge: '',
+        emoji: '🍟',
+        desc: 'Steak grillé, fromage fondant, crudités fraîches et portion de frites croustillantes.'
+      },
+      {
+        id: 'soda-33cl',
+        name: 'Soda Frais (33cl)',
+        category: 'Boissons',
+        price: 8,
+        badge: '',
+        emoji: '🥤',
+        desc: 'Coca-Cola, Coca Zéro, Sprite, Fanta ou Hawai bien frais.'
+      },
+      {
+        id: 'eau-minerale',
+        name: 'Eau Minérale (50cl)',
+        category: 'Boissons',
+        price: 5,
+        badge: '',
+        emoji: '💧',
+        desc: 'Bouteille d’eau minérale fraîche.'
+      }
+    ];
+
+    const CATEGORIES = ['Tout', 'Tacos', 'Cheesy & Pasticcio', 'Burgers', 'Boissons'];
+    let activeCategory = 'Tout';
+    let searchQuery = '';
+    // Cart structure: { [itemId]: quantity }
+    let cart = {};
+
+    // Initialize App
+    function init() {
+      renderCategories();
+      renderMenu();
+      updateCartUI();
+    }
+
+    // Render Category Filter Buttons
+    function renderCategories() {
+      const container = document.getElementById('category-tabs');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = cat === activeCategory;
+        return `
+          <button
+            onclick="selectCategory('${cat}')"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition ${
+              isActive
+                ? 'fire-gradient text-black shadow-md'
+                : 'bg-brand-card text-stone-300 border border-brand-border hover:border-stone-600'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderCategories();
+      renderMenu();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      renderMenu();
+    }
+
+    function resetFilters() {
+      activeCategory = 'Tout';
+      searchQuery = '';
+      document.getElementById('menu-search').value = '';
+      renderCategories();
+      renderMenu();
+    }
+
+    // Render Menu Cards
+    function renderMenu() {
+      const grid = document.getElementById('menu-grid');
+      const emptyState = document.getElementById('empty-state');
+
+      const filtered = MENU_ITEMS.filter(item => {
+        const matchesCat = activeCategory === 'Tout' || item.category === activeCategory;
+        const matchesSearch =
+          !searchQuery ||
+          item.name.toLowerCase().includes(searchQuery) ||
+          item.desc.toLowerCase().includes(searchQuery);
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(item => {
+        const qty = cart[item.id] || 0;
+        return `
+          <div class="bg-brand-card border border-brand-border hover:border-amber-500/40 rounded-2xl p-4 flex flex-col justify-between transition group">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-10 h-10 rounded-xl bg-stone-900 border border-brand-border flex items-center justify-center text-xl">
+                    ${item.emoji}
+                  </span>
+                  <div>
+                    <span class="text-[11px] font-semibold text-stone-400 uppercase tracking-wide">${item.category}</span>
+                    <h3 class="font-display font-bold text-base sm:text-lg text-white leading-snug group-hover:text-brand-gold transition">
+                      ${item.name}
+                    </h3>
+                  </div>
+                </div>
+                ${
+                  item.badge
+                    ? `<span class="shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">${item.badge}</span>`
+                    : ''
+                }
+              </div>
+
+              <p class="text-xs text-stone-400 leading-relaxed mb-4">
+                ${item.desc}
+              </p>
+            </div>
+
+            <div class="flex items-center justify-between pt-3 border-t border-brand-border/70">
+              <div class="font-display font-black text-lg text-brand-gold">
+                ${item.price} <span class="text-xs font-bold text-stone-400">DH</span>
+              </div>
+
+              ${
+                qty === 0
+                  ? `<button
+                      onclick="updateQty('${item.id}', 1)"
+                      class="px-4 py-2 rounded-xl bg-stone-800 hover:bg-brand-gold hover:text-black text-white text-xs font-bold transition active:scale-95 flex items-center gap-1.5"
+                    >
+                      <span>+ Ajouter</span>
+                    </button>`
+                  : `<div class="flex items-center gap-2 bg-stone-900 border border-amber-500/40 rounded-xl p-1">
+                      <button
+                        onclick="updateQty('${item.id}', -1)"
+                        class="w-7 h-7 rounded-lg bg-stone-800 hover:bg-stone-700 text-white font-bold flex items-center justify-center"
+                      >−</button>
+                      <span class="w-6 text-center font-display font-extrabold text-sm text-brand-gold">${qty}</span>
+                      <button
+                        onclick="updateQty('${item.id}', 1)"
+                        class="w-7 h-7 rounded-lg fire-gradient text-black font-bold flex items-center justify-center"
+                      >+</button>
+                    </div>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Update Cart Quantities
+    function updateQty(itemId, delta) {
+      const current = cart[itemId] || 0;
+      const next = current + delta;
+
+      if (next <= 0) {
+        delete cart[itemId];
+      } else {
+        cart[itemId] = next;
+        if (delta > 0) showToast('Ajouté à votre commande');
+      }
+
+      renderMenu();
+      updateCartUI();
+    }
+
+    // Sync Header Badge, Sticky Bottom Bar, and Drawer
+    function updateCartUI() {
+      const entries = Object.entries(cart);
+      let totalItems = 0;
+      let totalPrice = 0;
+
+      entries.forEach(([id, qty]) => {
+        const item = MENU_ITEMS.find(i => i.id === id);
+        if (item) {
+          totalItems += qty;
+          totalPrice += item.price * qty;
+        }
+      });
+
+      document.getElementById('header-cart-count').textContent = totalItems;
+      document.getElementById('bar-item-count').textContent = totalItems;
+      document.getElementById('bar-total-price').textContent = `${totalPrice} DH`;
+      document.getElementById('drawer-total-price').textContent = `${totalPrice} DH`;
+
+      const bottomBar = document.getElementById('bottom-cart-bar');
+      if (totalItems > 0) {
+        bottomBar.classList.remove('hidden');
+      } else {
+        bottomBar.classList.add('hidden');
+      }
+
+      renderCartDrawer(entries);
+    }
+
+    function renderCartDrawer(entries) {
+      const container = document.getElementById('cart-items-container');
+      const orderBtn = document.getElementById('whatsapp-order-btn');
+
+      if (entries.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12">
+            <div class="text-4xl mb-2">🍔</div>
+            <p class="text-sm font-semibold text-stone-300">Votre panier est vide</p>
+            <p class="text-xs text-stone-500 mt-1">Ajoutez des tacos, burgers ou cheesy fries depuis le menu.</p>
+          </div>
+        `;
+        orderBtn.disabled = true;
+        orderBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        return;
+      }
+
+      orderBtn.disabled = false;
+      orderBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+
+      container.innerHTML = entries.map(([id, qty]) => {
+        const item = MENU_ITEMS.find(i => i.id === id);
+        if (!item) return '';
+        return `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-stone-900 border border-brand-border">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xl">${item.emoji}</span>
+              <div>
+                <div class="font-display font-bold text-sm text-white">${item.name}</div>
+                <div class="text-xs text-brand-gold font-semibold">${item.price * qty} DH <span class="text-stone-500 font-normal">(${item.price} DH/u)</span></div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 bg-brand-card border border-brand-border rounded-xl p-1">
+              <button onclick="updateQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-stone-800 text-white font-bold">−</button>
+              <span class="w-5 text-center font-bold text-xs text-white">${qty}</span>
+              <button onclick="updateQty('${item.id}', 1)" class="w-7 h-7 rounded-lg fire-gradient text-black font-bold">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleCart(open) {
+      const modal = document.getElementById('cart-modal');
+      if (open) {
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    // Build Pre-filled WhatsApp Message and Open WhatsApp
+    function sendWhatsAppOrder() {
+      const entries = Object.entries(cart);
+      if (entries.length === 0) return;
+
+      let lines = ['Salam *Snack Time* ! 🍔🔥', 'Voici ma commande :', ''];
+      let total = 0;
+
+      entries.forEach(([id, qty]) => {
+        const item = MENU_ITEMS.find(i => i.id === id);
+        if (item) {
+          const sub = item.price * qty;
+          total += sub;
+          lines.push(`• ${qty}x ${item.name} — ${sub} DH`);
+        }
+      });
+
+      lines.push('');
+      lines.push(`*Total : ${total} DH*`);
+
+      const address = document.getElementById('customer-address').value.trim();
+      const note = document.getElementById('customer-note').value.trim();
+
+      if (address) lines.push(`📍 *Adresse (Rabat) :* ${address}`);
+      if (note) lines.push(`📝 *Note :* ${note}`);
+
+      lines.push('');
+      lines.push('Merci !');
+
+      const phone = '212682078771'; // Snack Time WhatsApp from Instagram bio
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0');
+      }, 1600);
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
